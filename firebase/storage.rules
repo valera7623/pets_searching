@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function imageUpload() {
+      return request.auth != null
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /announcements/{userId}/{announcementId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if imageUpload() && request.auth.uid == userId;
+    }
+
+    match /chats/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if imageUpload() && request.auth.uid == userId;
+    }
+  }
+}
