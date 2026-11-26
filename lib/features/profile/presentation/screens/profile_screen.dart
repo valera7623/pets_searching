@@ -108,6 +108,16 @@ class ProfileScreen extends ConsumerWidget {
                 },
               ),
           ],
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(Icons.privacy_tip_outlined, color: AppColors.moss),
+            title: const Text('Политика данных'),
+            subtitle: const Text(
+              'Что остаётся на телефоне и что уходит на сервер',
+            ),
+            trailing: Icon(Icons.chevron_right, color: AppColors.ink),
+            onTap: () => context.push('/data-policy'),
+          ),
           ListenableBuilder(
             listenable: themeSettings,
             builder: (context, _) {

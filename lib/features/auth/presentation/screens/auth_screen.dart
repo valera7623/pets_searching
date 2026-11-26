@@ -156,6 +156,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   : 'Войти',
             ),
           ),
+          TextButton(
+            onPressed: () => context.push('/data-policy'),
+            child: const Text('Политика данных'),
+          ),
           if (!editing)
             TextButton(
               onPressed: _busy

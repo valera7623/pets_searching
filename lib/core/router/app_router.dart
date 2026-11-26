@@ -10,6 +10,7 @@ import 'package:searching_for_pets/features/chat/presentation/screens/chat_threa
 import 'package:searching_for_pets/features/create_announcement/presentation/screens/create_announcement_screen.dart';
 import 'package:searching_for_pets/features/create_announcement/presentation/screens/pick_location_screen.dart';
 import 'package:searching_for_pets/features/map/presentation/screens/map_screen.dart';
+import 'package:searching_for_pets/features/profile/presentation/screens/data_policy_screen.dart';
 import 'package:searching_for_pets/features/profile/presentation/screens/profile_screen.dart';
 import 'package:searching_for_pets/shared/shell/main_shell.dart';
 
@@ -23,8 +24,9 @@ GoRouter _createRouter() {
     redirect: (context, state) {
       if (!AppBackend.isReady) return null;
       final loggedIn = authGate.user != null;
-      final onAuth = state.matchedLocation == '/auth';
-      if (!loggedIn && !onAuth) return '/auth';
+      final path = state.matchedLocation;
+      final isPublic = path == '/auth' || path == '/data-policy';
+      if (!loggedIn && !isPublic) return '/auth';
       return null;
     },
     routes: [
@@ -91,6 +93,10 @@ GoRouter _createRouter() {
         },
       ),
       GoRoute(path: '/auth', builder: (context, state) => const AuthScreen()),
+      GoRoute(
+        path: '/data-policy',
+        builder: (context, state) => const DataPolicyScreen(),
+      ),
       GoRoute(
         path: '/chats/:id',
         builder: (context, state) {
