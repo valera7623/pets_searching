@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -34,6 +35,7 @@ Future<bool> ensureFirebase() async {
       await Firebase.initializeApp(options: options);
     }
     _firebaseReady = true;
+    await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
     return true;
   } on Object catch (error, stackTrace) {
     debugPrint('Уведомления недоступны: $error\n$stackTrace');
